@@ -2696,7 +2696,7 @@ pills();renderAll();
   const panes=['home','lessons','practice','calc'];
   const known=['home','lessons','practice','assess','calc','l11','l12','l13','l14','l15','l16','l17','l18','l19','l3','l4','l5','l6','l7','l8','l9','l10','l1','l2'];
   const LES=['l11','l12','l13','l14','l15','l16','l17','l18','l19','l3','l4','l5','l6','l7','l8','l9','l10','l1','l2'],LT={l1:'حالات التوازي',l2:'زوايا المثلث',l3:'التطابق',l4:'فيثاغورس',l5:'تطبيقات التوازي',l6:'متوسطات المثلث',l7:'المثلث المتساوي الساقين',l8:'زوايا المضلعات',l9:'الجدول المتجمع الصاعد',l10:'النزعة المركزية',l11:'الأعداد الحقيقية',l12:'الفترات والعمليات عليها',l13:'العمليات على الأعداد الحقيقية',l14:'قوانين الجذور التربيعية والتكعيبية',l15:'قوانين الأسس',l16:'التحليل بإخراج العامل المشترك الأكبر',l17:'تحليل ثلاثية الحدود',l18:'تحليل الحالات الخاصة',l19:'التحليل بالتقسيم'};
-  let cur='l1';
+  let cur='l11';
   /* تقسيم الشرح إلى دروس منفصلة */
   (function(){
     const main=document.querySelector('#lessons main');if(!main)return;
@@ -3179,13 +3179,13 @@ draw();
  document.querySelectorAll('#home .lc').forEach(c=>{const a=c.querySelector('.act a.main');let k=((a&&a.getAttribute('href'))||'').slice(1);if(/تقييم الوحدة/.test(c.textContent)&&c.querySelector('[data-prac="l7"]'))k='🏆';
   const t=ICO[k]||(k==='🏆'?'🏆':'📘');c.insertAdjacentHTML('afterbegin','<span class="ico" aria-hidden="true">'+t+'</span>')});
  /* حالة التمارين: استرجاع + بحث */
- try{const u=JSON.parse(localStorage.getItem('geo-ui')||'null');filter=(u&&u.f)||'l1';src=(u&&u.s)||'all'}catch(e){filter='l1'}
+ try{const u=JSON.parse(localStorage.getItem('geo-ui')||'null');filter=(u&&u.f)||'all';src=(u&&u.s)||'all'}catch(e){filter='l11'}
  pills();applyFilter();
  const qs=$('qsearch');if(qs)qs.addEventListener('input',()=>{qtext=qs.value.trim();applyFilter()});
  /* الدروس: فهرس الأقسام + زر التمارين العائم */
  const PRAC={l3:'l1',l4:'l2',l5:'l3',l6:'l4',l7:'l5',l8:'l6',l9:'l8',l10:'l9',l11:'l11',l12:'l12',l13:'l13',l14:'l14',l15:'l15',l16:'l16',l17:'l17',l18:'l18',l19:'l19'};
  const LT={l1:'حالات التوازي',l2:'زوايا المثلث',l3:'التطابق',l4:'فيثاغورس',l5:'تطبيقات التوازي',l6:'متوسطات المثلث',l7:'المثلث المتساوي الساقين',l8:'زوايا المضلعات',l9:'الجدول المتجمع الصاعد',l10:'النزعة المركزية',l11:'الأعداد الحقيقية',l12:'الفترات والعمليات عليها',l13:'العمليات على الأعداد الحقيقية',l14:'قوانين الجذور التربيعية والتكعيبية',l15:'قوانين الأسس',l16:'التحليل بإخراج العامل المشترك الأكبر',l17:'تحليل ثلاثية الحدود',l18:'تحليل الحالات الخاصة',l19:'التحليل بالتقسيم'};
- let curLesson='l1',curPane='home';
+ let curLesson='l11',curPane='home';
  function buildToc(id){const d=document.querySelector('#lessons .lesson[data-l="'+id+'"]');if(!d||d.querySelector('.toc'))return;
   const hs=[].slice.call(d.querySelectorAll('h2'));if(hs.length<2)return;
   hs.forEach((h,i)=>{if(!h.id)h.id='sec_'+id+'_'+i});
@@ -3200,7 +3200,7 @@ draw();
   b.removeAttribute('data-cont');
   if(rt&&rt.p==='practice'&&last){const q=Q.find(x=>x.n===last.n);if(q){b.textContent='▶ تابع التمرين '+(q.dn||q.lab||q.n);b.setAttribute('href','#practice');b.dataset.cont='ex';return}}
   if(rt&&rt.l&&LT[rt.l]){b.textContent='▶ تابع: '+LT[rt.l];b.setAttribute('href','#'+rt.l);return}
-  b.textContent='▶ ابدأ من الدرس 3-1';b.setAttribute('href','#l3')}
+  b.textContent='▶ ابدأ من الدرس 1-1';b.setAttribute('href','#l11')}
  window.__paneShown=function(p){curPane=p;fab();
   if(p==='home')updateCont();
   if(p==='practice'){try{localStorage.setItem('geo-route',JSON.stringify({p:'practice'}))}catch(e){}
@@ -3254,6 +3254,23 @@ draw();
 <style>
 #tst{width:min(640px,94vw);max-height:90vh;border:1px solid #94a3b8;border-radius:14px;padding:16px;direction:rtl}
 #tst .figbox svg{max-width:100%;height:auto}
+#tst .figcol{order:-1}
+#tst .cbody.wide .figcol{order:-1;position:static;width:100%;max-width:560px;margin-inline:auto}
+#tst .figcol{position:sticky;top:calc(122px + env(safe-area-inset-top,0px))}
+#tst .figcol{position:static}
+#tst .figbox{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:8px}
+#tst svg.fig{display:block;width:100%;height:auto;max-height:300px;direction:ltr}
+#tst .fig .seg{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round}
+#tst .fig .seg.dash{stroke-dasharray:5 4;stroke:var(--muted)}
+#tst .fig .seg.hl,#tst .fig .mk.hl{stroke:var(--hl);stroke-width:3.4}
+#tst .fig .mk{stroke:var(--accent);stroke-width:1.6;fill:none;stroke-linecap:round}
+#tst .fig .tri{fill:transparent;stroke:none;transition:fill .25s}
+#tst .fig .tri.on{fill:var(--hl);fill-opacity:.16}
+#tst .fig .pt{font-family:var(--math);font-style:italic;font-size:15px;fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#tst .fig .lb{font-family:var(--body);font-size:12.5px;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+#tst .fig .al{font-family:var(--body);font-size:12px;fill:var(--accent);text-anchor:middle;dominant-baseline:central;font-weight:600}
+#tst .fig .hl-t{fill:var(--hl)}
+#tst .fig .tri{transition:none}
 #tst .tq{border-top:1px solid #94a3b8;padding:12px 0}
 #tst label{display:block;padding:6px 0}
 #tst input[type=text]{font:inherit;padding:6px;width:8em}
