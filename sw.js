@@ -1,6 +1,6 @@
 /* Service Worker — الهندسة · الصف الثاني الإعدادي
    غيّر رقم VERSION عند كل تحديث للموقع ليصل التحديث للطلاب. */
-const VERSION = 'v16';
+const VERSION = 'v22';
 const CACHE = 'geo-' + VERSION;
 const SHELL = [
   './',
